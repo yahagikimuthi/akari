@@ -1,5 +1,5 @@
 {
-    "name": "sui container",
+    "name": "akr container",
     "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
     "postCreateCommand": "bash .devcontainer/setup.sh",
     "runArgs": [

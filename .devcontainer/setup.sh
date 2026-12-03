@@ -35,4 +35,4 @@ sudo apt upgrade -y
 
 echo 'export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.json' >> ~/.bashrc
 
-echo "=== sui devcontainer setup complete ==="
+echo "=== devcontainer setup complete ==="
