@@ -21,6 +21,11 @@ inline void notify(const std::string_view msg) noexcept {
     detail::debugger::notify(msg);
 }
 
+[[noreturn]] inline void terminate(const std::string_view msg) noexcept {
+    notify(msg);
+    std::terminate();
+}
+
 [[nodiscard]] inline auto fail(const std::string_view msg) noexcept -> bool {
     notify(msg);
     return false;
