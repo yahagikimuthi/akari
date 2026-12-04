@@ -32,11 +32,17 @@ inline void notify(const std::string_view msg) noexcept {
 }
 
 class error final {
-    friend auto throw_logic(const std::string_view msg) noexcept -> std::unexpected<error>;
-
-    friend auto throw_runtime(const std::string_view msg) noexcept -> std::unexpected<error>;
-
   public:
+    [[nodiscard]] static auto throw_logic(const std::string_view msg
+    ) noexcept -> std::unexpected<error> {
+        return std::unexpected{error{detail::error_category::logic, msg}};
+    }
+
+    [[nodiscard]] static auto throw_runtime(const std::string_view msg
+    ) noexcept -> std::unexpected<error> {
+        return std::unexpected{error{detail::error_category::runtime, msg}};
+    }
+
     [[nodiscard]] auto what() const noexcept -> std::string { return impl_.what(); }
 
     [[noreturn]] void panic() const noexcept { impl_.panic(); }
@@ -67,11 +73,11 @@ class error final {
 
 [[nodiscard]] inline auto throw_logic(const std::string_view msg
 ) noexcept -> std::unexpected<error> {
-    return std::unexpected{error{detail::error_category::logic, msg}};
+    return error::throw_logic(msg);
 }
 
 [[nodiscard]] inline auto throw_runtime(const std::string_view msg
 ) noexcept -> std::unexpected<error> {
-    return std::unexpected{error{detail::error_category::runtime, msg}};
+    return error::throw_runtime(msg);
 }
 }  // namespace akr
