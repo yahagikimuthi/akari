@@ -1,8 +1,6 @@
 #pragma once
 
-#include <expected>
-#include <iostream>
-
+import std;
 import akr;
 
 [[nodiscard]] inline auto fail1() noexcept -> std::expected<void, akr::error> {
