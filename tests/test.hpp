@@ -3,7 +3,7 @@
 #include <expected>
 #include <iostream>
 
-#include "akr/akr.hpp"
+import akr;
 
 [[nodiscard]] inline auto fail1() noexcept -> std::expected<void, akr::error> {
     return akr::throw_logic("Fail1.");

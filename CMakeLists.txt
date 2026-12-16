@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.30)
 
 project(akr
     LANGUAGES CXX
-    VERSION 2.1.2
+    VERSION 2.2.2
 )
 
 set(CMAKE_CXX_STANDARD 26)
@@ -10,11 +10,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(akr INTERFACE)
+add_library(akr STATIC)
 add_library(akr::akr ALIAS akr)
 
-target_include_directories(akr INTERFACE
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+target_include_directories(akr PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_sources(akr
+    PUBLIC
+        FILE_SET CXX_MODULES
+        FILES
+            ${CMAKE_CURRENT_SOURCE_DIR}/include/akr/akr.cppm
 )
 
 if(PROJECT_IS_TOP_LEVEL)
