@@ -75,8 +75,9 @@ class error_impl final {
 
     [[nodiscard]] auto rethrow(const error_category category, const std::string_view msg)
         const noexcept -> error_impl {
-        auto out = codes_;
+        auto out = std::vector<error_code>{};
         out.emplace_back(category, std::string{msg});
+        out.append_range(codes_);
         return error_impl{std::move(out)};
     }
 
