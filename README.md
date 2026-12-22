@@ -4,4 +4,4 @@
 
 ## License
 
-本ライブラリのソースコードはMIT Licenseです。ディレクトリ直下LICENSEファイルにライセンスの全文が存在します。
+本ライブラリのソースコードはGNU General Public Licenseです。ディレクトリ直下COPYINGファイルにライセンスの全文が存在します。
