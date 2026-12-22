@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.30)
 
 project(akr
     LANGUAGES CXX
-    VERSION 2.3.0
+    VERSION 2.4.0
 )
 
 set(CMAKE_CXX_STANDARD 26)
