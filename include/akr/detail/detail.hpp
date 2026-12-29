@@ -16,9 +16,11 @@
 #pragma once
 
 #include <cstdint>
+#include <cstdio>
 #include <exception>
 #include <functional>
 #include <iostream>
+#include <print>
 #include <ranges>
 #include <string>
 #include <string_view>
@@ -44,7 +46,7 @@ class debugger final {
         if (fn_) {
             fn_(msg);
         } else if (is_default_) {
-            std::cerr << msg << '\n';
+            std::println(stderr, "{}", msg);
         }
     }
 
