@@ -10,16 +10,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-add_library(akr INTERFACE)
+add_library(akr STATIC src/akr.cpp)
 add_library(akr::akr ALIAS akr)
 
-target_include_directories(akr INTERFACE
+target_include_directories(akr PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 if(PROJECT_IS_TOP_LEVEL)
-    add_library(project_warnings INTERFACE)
-    target_compile_options(project_warnings INTERFACE
+    add_executable(main.exe)
+    target_compile_options(main.exe PRIVATE
         -Wall
         -Werror
         -Wextra
@@ -45,18 +45,16 @@ if(PROJECT_IS_TOP_LEVEL)
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
         $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
     )
-        target_link_options(project_warnings INTERFACE
+        target_link_options(main.exe PRIVATE
         -fcontracts
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
     )
 
-    file(GLOB_RECURSE MAIN_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+    file(GLOB_RECURSE MAIN_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
 
-    add_executable(main.exe)
     target_sources(main.exe PRIVATE ${MAIN_SOURCES})
     target_link_libraries(main.exe PRIVATE
         akr
-        project_warnings
     )
     target_include_directories(main.exe PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 endif()
