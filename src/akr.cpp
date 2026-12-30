@@ -129,7 +129,7 @@ class error::impl {
         return out;
     }
 
-    [[noreturn]] void panic() const noexcept {
+    [[noreturn]] void panic() const {
         std::println(stderr, "{}", what());
         std::terminate();
     }
@@ -148,7 +148,13 @@ class error::impl {
     std::vector<error_code> codes_;
 };
 
-error::error(std::indirect<error::impl> impl) : impl_{std::move(impl)} {}
+error::error(std::indirect<error::impl> impl) noexcept : impl_{std::move(impl)} {}
+
+error::error(const error&)                        = default;
+auto error::operator=(const error&) -> error&     = default;
+error::error(error&&) noexcept                    = default;
+auto error::operator=(error&&) noexcept -> error& = default;
+error::~error() noexcept                          = default;
 
 [[nodiscard]] auto error::throw_logic(const std::string_view msg) -> std::unexpected<error> {
     return std::unexpected{error{std::indirect{impl{error_category::logic, msg}}}};
