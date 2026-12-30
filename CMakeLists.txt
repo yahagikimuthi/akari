@@ -50,9 +50,7 @@ if(PROJECT_IS_TOP_LEVEL)
         $<$<CONFIG:Debug>:-fsanitize=address,undefined,float-divide-by-zero,float-cast-overflow>
     )
 
-    file(GLOB_RECURSE MAIN_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/main.cpp")
-
-    target_sources(main.exe PRIVATE ${MAIN_SOURCES})
+    target_sources(main.exe PRIVATE src/main.cpp)
     target_link_libraries(main.exe PRIVATE
         akr
     )
