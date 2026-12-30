@@ -38,6 +38,12 @@ class error final {
     class impl;
 
   public:
+    error(const error&);
+    auto operator=(const error&) -> error&;
+    error(error&&) noexcept;
+    auto operator=(error&&) noexcept -> error&;
+    ~error() noexcept;
+
     [[nodiscard]] static auto throw_logic(const std::string_view msg) -> std::unexpected<error>;
 
     [[nodiscard]] static auto throw_runtime(const std::string_view msg) -> std::unexpected<error>;
@@ -51,7 +57,7 @@ class error final {
     [[nodiscard]] auto rethrow_runtime(const std::string_view msg) const -> std::unexpected<error>;
 
   private:
-    explicit error(std::indirect<error::impl> impl);
+    explicit error(std::indirect<error::impl> impl) noexcept;
 
     std::indirect<error::impl> impl_;
 };
